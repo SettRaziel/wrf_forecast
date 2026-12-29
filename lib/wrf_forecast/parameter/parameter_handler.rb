@@ -19,6 +19,7 @@ module WrfForecast
       def validate_parameters
         check_occurrence(:offset, :period) if (@repository.parameters[:offset])
         check_occurrence(:aggregate, :json) if (@repository.parameters[:aggregate])
+        check_constraint(:json, :day_parts)
         nil
       end
 

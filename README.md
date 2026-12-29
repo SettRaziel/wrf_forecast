@@ -29,6 +29,7 @@ WRF forecast help:
  -v, --version   prints the current version of the project
  -f, --file      argument: <file>; optional parameter that indicates a filepath to a readable file
  -a, --aggregate creates hourly values of the measurands in a json object
+     --day-parts include temperature, wind and precipitation for each part of the day
      --default   runs the script with date as today at midnight and a 24 h forecast period
  -j, --json      returns the forecast values not as a text but a json object
  -d, --date      argument: <date>; specifies the start_date of the requested forecast
@@ -79,6 +80,23 @@ The same forecast can be achieved by setting the required parameters manually:
 ```
 ruby wrf_forecast.rb --date "2020-08-19 00:00" --period 24 --file <filename>
 ```
+
+Add `--day-parts` to the text forecast to see the temperature range, prevailing wind
+direction, maximum wind speed and precipitation total for each part of the day.
+The periods start at 00:00 (night), 06:00 (morning), 12:00 (noon) and 18:00 (evening)
+in the time zone of the forecast. Only the hours selected by `--offset` and `--period`
+are included. A reading at the end of a period completes that period.
+
+```
+bundle exec ruby -Ilib bin/wrf_forecast.rb --date "2025-01-01 00:00" --file spec/files/Ber_d01_TS --day-parts
+```
+
+For example, the morning forecast reads:
+
+```
+2025-01-01 (morning) 4 to 8 °C, wind from northeast up to 10 km/h, 0.6 mm of precipitation.
+```
+
 With the parameter `-j` or `--json` the output will be converted to a json object:
 ```
 {

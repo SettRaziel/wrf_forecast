@@ -1,4 +1,5 @@
 require 'wrf_forecast/data/forecast_repository'
+require 'wrf_forecast/data/directions'
 require 'wrf_forecast/threshold'
 require 'wrf_forecast/text'
 
@@ -20,6 +21,7 @@ module WrfForecast
     # the rehashed forecast data
     # @param [ThresholdHandler] threshold_handler the handler with the indicators
     def initialize(meta_data, forecast_repository, threshold_handler)
+      @forecast_repository = forecast_repository
       initialize_pressure_text(forecast_repository, threshold_handler)
       initialize_air_temperature_text(forecast_repository, threshold_handler)
       initialize_apparent_temperature_text(forecast_repository, threshold_handler)
@@ -32,14 +34,29 @@ module WrfForecast
     end
 
     # method to create the complete forecast text
+    # @param [Boolean] day_parts include the forecast for each part of the day
     # @return [String] the combined forecast text
-    def get_complete_text
+    def get_complete_text(day_parts: false)
       text = @header.dup
       text.concat(".\n\n")
       text.concat(@body)
+      text.concat("\n\n").concat(create_day_parts_text) if (day_parts)
+      text
     end
 
     private
+
+    # @return [String] the localized forecast for each part of the day
+    def create_day_parts_text
+      directions = WrfForecast::Directions.new
+      @forecast_repository.day_parts.map do |data|
+        minimum, maximum = data[:temperature]
+        I18n.t("forecast_text.day_part", date: data[:date], part: I18n.t("daytime.#{data[:part]}"),
+               minimum: (minimum - 273.15).floor, maximum: (maximum - 273.15).ceil,
+               direction: directions.get_direction_string(data[:direction]),
+               wind: (data[:wind] * 3.6).ceil, rain: data[:rain].round(1))
+      end.join("\n")
+    end
 
     # @return [PressureText] the class generating the pressure forecast text
     attr_reader :pressure_text

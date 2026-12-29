@@ -104,7 +104,7 @@ module WrfForecast
       if (@parameter_handler.repository.parameters[:json])
         output = determine_json_output
       else
-        output = @forecast_handler.text.get_complete_text
+        output = @forecast_handler.text.get_complete_text(day_parts: contains_parameter?(:day_parts))
         output.concat("\n\n").concat(@forecast_handler.text.warnings)
       end
       save_forecast(output)

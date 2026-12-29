@@ -17,6 +17,7 @@ module WrfForecast
         case arg
           when *@mapping[:aggregate] then @parameters[:aggregate] = true
           when *@mapping[:date] then create_argument_entry(:date)
+          when *@mapping[:day_parts] then @parameters[:day_parts] = true
           when *@mapping[:default] then create_defaults
           when *@mapping[:json] then @parameters[:json] = true
           when *@mapping[:locale] then create_argument_entry(:locale)
@@ -33,6 +34,7 @@ module WrfForecast
       def define_mapping
         @mapping[:aggregate] = ["-a", "--aggregate"]
         @mapping[:date] = ["-d", "--date"]
+        @mapping[:day_parts] = ["--day-parts"]
         @mapping[:default] = ["--default"]
         @mapping[:json] = ["-j", "--json"]
         @mapping[:locale] = ["-l", "--locale"]

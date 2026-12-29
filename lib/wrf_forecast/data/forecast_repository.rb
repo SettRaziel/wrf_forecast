@@ -7,7 +7,8 @@ module WrfForecast
   # This class contains all relevant forecast data that is required for
   # generating a forecast text
   class ForecastRepository
-    
+    DAY_PARTS = [:night, :morning, :noon, :evening].freeze
+
     # @return [Hash] the extreme values for the interval data
     attr_reader :extreme_values
     # @return [Hash] the forecast data identified by a symbol
@@ -33,7 +34,35 @@ module WrfForecast
       calculate_apparent_temperature(wrf_handler)
     end
 
+    # @return [Array] forecasts for the parts of each day in the selected interval
+    def day_parts
+      @time_data.each_index.chunk { |index| day_part_key(index) }.map do |(date, part), indices|
+        range = indices.first..indices.last
+        directions = WrfLibrary::WindDirectionRepository.new(@forecast_data[:wind_direction][range])
+        rain = @forecast_data[:rain]
+        # Rain is cumulative. Start with the preceding reading or the first one after the offset.
+        previous = [indices.first - 1, 0].max
+        {
+          date: date, part: part,
+          temperature: @forecast_data[:air_temperature][range].minmax,
+          wind: @forecast_data[:wind_speed][range].max,
+          direction: directions.determine_prevalent_direction,
+          rain: rain[indices.last] - rain[previous]
+        }
+      end
+    end
+
     private
+
+    # The first reading opens the forecast. Later readings on a six-hour
+    # boundary close the preceding period, including midnight at the end of a day.
+    def day_part_key(index)
+      time = @time_data[index]
+      if (index > 0 && time.hour % 6 == 0 && time.min == 0 && time.sec == 0 && time.subsec == 0)
+        time = time - 1
+      end
+      [time.to_date, DAY_PARTS[time.hour / 6]]
+    end
 
     # @return [Array] the time stamp data
     attr_reader :time_data

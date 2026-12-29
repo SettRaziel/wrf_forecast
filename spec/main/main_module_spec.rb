@@ -497,6 +497,8 @@ describe WrfForecast do
                     "; optional parameter that indicates a filepath to a readable file\n" + \
                     " -a, --aggregate ".light_blue + \
                     "creates hourly values of the measurands in a json object\n" + \
+                    "     --day-parts ".light_blue + \
+                    "include temperature, wind and precipitation for each part of the day\n" + \
                     "     --default   ".light_blue +  \
                     "runs the script with date as today at midnight and a 24 h forecast period\n" + \
                     " -j, --json      ".light_blue +  \

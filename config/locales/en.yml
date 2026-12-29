@@ -27,6 +27,7 @@ en:
       storm_day: "storm day (wind speed exceeds 28 m/s, 101 km/h, 10 bft)"
       hurricane_day: "hurricane day (wind speed exceeds 33 m/s, 119 km/h, 11 bft)"
   forecast_text:
+    day_part: "%{date} (%{part}) %{minimum} to %{maximum} °C, wind from %{direction} up to %{wind} km/h, %{rain} mm of precipitation."
     main:
       header_start: "Weather forecast of "
       header_conn: " for the "
