@@ -27,6 +27,7 @@ de:
       storm_day: "extremer Sturm (Windgeschwindigkeit übersteigt 28 m/s, 101 km/h, 10 bft)"
       hurricane_day: "Orkan (Windgeschwindigkeit übersteigt 33 m/s, 119 km/h, 11 bft)"
   forecast_text:
+    day_part: "%{date} (%{part}) %{minimum} bis %{maximum} °C, Wind aus %{direction} mit bis zu %{wind} km/h, %{rain} mm Niederschlag."
     main:
       header_start: "Wetterbericht von "
       header_conn: " für den "

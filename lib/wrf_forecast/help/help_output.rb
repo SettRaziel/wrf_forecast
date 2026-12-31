@@ -11,6 +11,8 @@ module WrfForecast
     def self.add_single_help_entries
       add_simple_text(:aggregate, " -a, --aggregate ",
             "creates hourly values of the measurands in a json object")
+      add_simple_text(:day_parts, "     --day-parts ",
+            "include temperature, wind and precipitation for each part of the day")
       add_simple_text(:default, "     --default   ", 
             "runs the script with date as today at midnight and a 24 h forecast period")
       add_simple_text(:json, " -j, --json      ", 
